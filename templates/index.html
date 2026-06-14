@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Profile Card Generator</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        .profile-card {
+            margin-top: 30px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .profile-card img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<h1>User Profile Card Generator</h1>
+
+<input type="text" id="name" placeholder="Enter your name">
+
+<textarea id="bio" placeholder="Enter your bio"></textarea>
+
+<input type="text" id="image" placeholder="Enter image URL">
+
+<button onclick="generateProfile()">Generate Profile</button>
+
+<div id="profileContainer"></div>
+
+<script>
+
+async function generateProfile() {
+
+    const name = document.getElementById('name').value;
+    const bio = document.getElementById('bio').value;
+    const image = document.getElementById('image').value;
+
+    const response = await fetch('/generate-profile', {
+
+        method: 'POST',
+
+        headers: {
+            'Content-Type': 'application/json'
+        },
+
+        body: JSON.stringify({
+            name: name,
+            bio: bio,
+            image: image
+        })
+
+    });
+
+    const data = await response.json();
+
+    document.getElementById('profileContainer').innerHTML = `
+
+        <div class="profile-card">
+
+            <img src="${data.image}" alt="Profile Image">
+
+            <h2>${data.name}</h2>
+
+            <p>${data.bio}</p>
+
+        </div>
+
+    `;
+}
+
+</script>
+
+</body>
+</html>
